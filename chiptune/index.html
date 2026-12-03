@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Chiptune / Sample Workstation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="synth.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tracker">Skip to tracker</a>
+  <main>
+    <header class="masthead">
+      <div><p class="eyebrow">Four channels / Infinite little worlds</p><h1>CHIP<span>TUNE</span><small>Sample workstation</small></h1></div>
+      <div class="spec"><a class="home" href="../index.html" style="color:var(--muted); text-decoration:none; border:none; font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-right:10px;">&larr; Home</a><a class="donate" href="https://paypal.me/pdgadams" target="_blank" rel="noopener" style="margin-right:10px;">Donate</a><span class="lamp" aria-hidden="true"></span> 22,050 Hz <br>Mono / Rendered PCM</div>
+    </header>
+
+    <section class="project panel" aria-labelledby="project-heading">
+      <div class="section-label"><h2 id="project-heading">01 / Composition</h2><span id="storage-status">Browser storage</span></div>
+      <div class="project-fields">
+        <label class="title-field">Song title<input id="song-title" maxlength="80" value="Untitled" spellcheck="false" aria-describedby="ascii-hint"></label>
+        <label>Tempo <span class="unit">BPM</span><input id="tempo" type="number" min="40" max="300" step="any" value="120"></label>
+        <label>Pattern length<select id="length"><option>16</option><option>32</option><option>64</option></select></label>
+      </div>
+      <div class="project-actions">
+        <button id="new-song">New blank</button>
+        <label class="inline-label" for="example">Starting point</label><select id="example" aria-label="Example song"></select><button id="load-example">Load example</button>
+        <div class="file-actions"><button id="save-json">Save JSON</button><button id="load-json">Load JSON</button><input id="json-file" type="file" accept=".json,application/json" hidden></div>
+      </div>
+      <p class="hint" id="ascii-hint">Titles and instrument names: 1-80 printable ASCII characters. JSON is shared with the Python tracker.</p>
+    </section>
+
+    <section class="transport panel" aria-label="Playback and export">
+      <div class="transport-buttons"><button id="play" class="primary">Play song</button><button id="stop">Stop / Cancel</button><label class="check"><input id="loop" type="checkbox"> Loop</label><button id="export-wav">Export WAV</button></div>
+      <output id="position" class="position" aria-label="Playback position">ORDER -- / ROW --</output>
+      <div class="status-line"><p id="status" role="status" aria-live="polite">Loading sound engine...</p><progress id="progress" max="1" value="0" aria-label="Rendering progress" hidden></progress></div>
+    </section>
+
+    <div class="workbench">
+      <section class="tracker panel" aria-labelledby="tracker-heading">
+        <div class="section-label"><h2 id="tracker-heading">02 / Pattern sequencer</h2><span>One row = 1/16 note</span></div>
+        <div class="pattern-tools"><label>Pattern<select id="pattern"></select></label><button id="new-pattern">New</button><button id="copy-pattern">Copy</button><output id="selection">ROW 00 / CH 1</output></div>
+        <label class="order-label">Playback order<input id="order" value="1" spellcheck="false" aria-describedby="order-hint"></label>
+        <p class="hint" id="order-hint">1-based pattern numbers, separated by spaces or commas. Up to 64 entries; add new patterns here to hear them.</p>
+        <div class="channel-heads" id="channel-heads"><span>HEX</span></div>
+        <div id="tracker" class="tracker-scroll" tabindex="0" role="group" aria-label="Pattern note editor" aria-describedby="key-guide"><table aria-label="Four-channel pattern"><colgroup><col class="row-column"><col span="4"></colgroup><thead class="sr-only"><tr><th scope="col">Row</th><th scope="col">Channel 1</th><th scope="col">Channel 2</th><th scope="col">Channel 3</th><th scope="col">Channel 4</th></tr></thead><tbody id="pattern-body"></tbody></table></div>
+        <div class="entry-tools"><label>Octave<select id="octave"></select></label><label>Entry instrument<select id="entry-instrument"></select></label><label>Advance<select id="step"><option value="0">0 rows</option><option value="1" selected>1 row</option><option value="2">2 rows</option><option value="4">4 rows</option></select></label></div>
+        <div id="note-keypad" class="note-keypad" role="group" aria-label="Touch note entry"></div>
+        <div class="edit-actions"><button id="note-off">OFF / Release</button><button id="clear-cell">Clear cell</button><span class="hint">Empty cells hold. OFF releases.</span></div>
+        <details class="key-help" open><summary>Keyboard field guide</summary><p id="key-guide"><kbd>z s x d c v g b h n j m</kbd> = C through B. <kbd>[ ]</kbd> octave; <kbd>+ -</kbd> instrument; <kbd>`</kbd> advance 0/1/2/4; <kbd>, /</kbd> pattern. Arrows move; Page Up/Down move 16 rows; Home/End first/last row. <kbd>.</kbd> OFF; Delete clears; Space plays/stops; Enter auditions. Tab moves focus normally. Shortcuts are inactive while typing in form fields.</p></details>
+      </section>
+
+      <aside class="instrument panel" aria-labelledby="instrument-heading">
+        <div class="section-label"><h2 id="instrument-heading">03 / Sound recipe</h2><span>No black boxes</span></div>
+        <div class="instrument-tools"><label>Instrument<select id="instrument"></select></label><button id="new-instrument">New</button><button id="copy-instrument">Copy</button></div>
+        <label class="name-label">Instrument name<input id="instrument-name" maxlength="80" spellcheck="false" aria-describedby="ascii-hint"></label>
+        <label class="wave-label">Waveform<select id="wave"></select></label>
+        <div id="base-parameters" class="base-parameters"></div>
+        <div class="audition"><button id="audition" class="accent">Audition recipe</button><span class="hint" id="audition-note">C4 / selected octave</span></div>
+        <div class="envelope-heading"><h3>Moving the knobs / ADSR</h3><label>Target<select id="target"></select></label></div>
+        <p id="target-hint" class="hint"></p>
+        <figure class="adsr-editor">
+          <figcaption><span>Shape the envelope</span><output id="adsr-scale"></output></figcaption>
+          <svg id="adsr-graph" viewBox="0 0 480 230" role="group" aria-label="Editable ADSR envelope" aria-describedby="adsr-help">
+            <path class="adsr-axis" d="M 36 24 V 180 H 448 M 36 102 H 448"></path>
+            <text class="adsr-axis-text" x="8" y="29">1</text><text class="adsr-axis-text" x="8" y="184">0</text>
+            <text class="adsr-axis-text" x="36" y="222">0 s</text><text id="adsr-axis-end" class="adsr-axis-text" x="448" y="222" text-anchor="end"></text>
+            <path id="adsr-fill" class="adsr-fill"></path>
+            <path id="adsr-curve" class="adsr-curve"></path>
+            <path id="adsr-hold" class="adsr-hold"></path>
+            <text id="adsr-hold-label" class="adsr-axis-text" text-anchor="middle" y="202">Hold preview</text>
+            <g id="adsr-attack" class="adsr-handle" tabindex="0" role="slider" aria-label="Attack time, rise to peak" aria-valuemin="0" aria-valuemax="10" aria-describedby="adsr-help"><title>Attack: drag left/right to change rise time</title><circle class="handle-hit" r="22"></circle><circle class="handle-dot" r="8"></circle><text y="-14" text-anchor="middle">A</text></g>
+            <g id="adsr-decay" class="adsr-handle" tabindex="0" role="slider" aria-label="Decay time and sustain level" aria-valuemin="0" aria-valuemax="10" aria-describedby="adsr-help"><title>Decay / Sustain: drag horizontally for decay, vertically for sustain</title><circle class="handle-hit" r="22"></circle><circle class="handle-dot" r="8"></circle><text y="-14" text-anchor="middle">D/S</text></g>
+            <g id="adsr-release" class="adsr-handle" tabindex="0" role="slider" aria-label="Release time, fade to zero" aria-valuemin="0" aria-valuemax="10" aria-describedby="adsr-help"><title>Release: drag left/right to change fade time</title><circle class="handle-hit" r="22"></circle><circle class="handle-dot" r="8"></circle><text y="-14" text-anchor="middle">R</text></g>
+          </svg>
+          <p class="hint" id="adsr-help">Drag A to set rise time; D/S sideways to set decay and up/down to set the held level; R to set fade time. Tab to a handle: Left/Right adjusts time by 0.01 s; Up/Down on D/S adjusts level by 0.05. Shift makes larger changes. Hold shows a fixed 0.3 s preview, not a sustain duration. Release fades from the held level. The time scale fits the curve after each gesture.</p>
+        </figure>
+        <div id="envelope-parameters"></div>
+        <p class="hint">Depth is modulation strength, not an envelope stage. It controls how strongly this curve moves the selected knob.</p>
+        <p class="hint">Attack, decay and release are times; sustain is a level. Changes affect the next render, not the audio already playing.</p>
+        <figure class="buffer-preview"><figcaption><span>Buffer preview</span><output id="sample-count">No PCM rendered</output></figcaption><canvas id="waveform" width="640" height="140" role="img" aria-label="Preview of rendered PCM samples, not a live audio analyser"></canvas><p class="hint">Rendered sample data, not a live analyser.</p></figure>
+      </aside>
+    </div>
+
+    <details class="how-it-works panel"><summary>04 / How the sound is made</summary><div class="explanation"><p class="pipeline">Notes &gt; Wave math &gt; ADSR &gt; Filter math &gt; Mix &gt; PCM &gt; Speaker</p><p>The sound engine calculates waveforms, envelopes and filtering by hand into a mono Float32Array at 22,050 samples per second. Web Audio only copies that finished PCM into an AudioBuffer and plays it with a buffer source. No oscillator, gain, filter, envelope or worklet nodes.</p><p>Playback renders a snapshot from the start of the order. Mute and solo are baked into the next render and WAV export. Loop playback plays the startup once, then repeats the steady-state cycle. WAV is one pass with its release tail. The preview shows the last rendered buffer, including any loop cycle.</p><p>Browser autosave is independent of Python files and other browsers. Use Save JSON for a portable copy. Local-file storage support varies by browser; failures never prevent composing. Load accepts UTF-8 JSON up to 2 MB, then validates the exact song schema. Browser JSON.parse keeps the last duplicate object key; unlike the Python loader, it cannot detect duplicate keys. Avoid files with duplicate keys.</p></div></details>
+    <footer><span>CHIPTUNE / A small machine for making sound</span><span>Local first. No network. Just samples.</span></footer>
+    <noscript>This workstation requires JavaScript. Enable it to edit and render songs.</noscript>
+  </main>
+</body>
+</html>

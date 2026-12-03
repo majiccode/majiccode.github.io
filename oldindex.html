@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- python3 -m http.server -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="img-src 'self' https://github.com https://raw.githubusercontent.com;"
+    />
+    <title>CODEBASE</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/pages/math-lib.js"></script>
+  </head>
+  <body>
+    <canvas id="fullscreen-matrix-canvas"></canvas>
+    <header>
+      <div class="logo">.codebase</div>
+      <div class="sub-header">
+        Adventures with code, copyright paul adams...
+      </div>
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <div class="container">
+      <aside class="left-panel">
+        <nav class="side-nav">
+          <a href="#/" data-route>Home</a>
+          <a href="#/about" data-route>About</a>
+          <a href="#/contact" data-route>Contact</a>
+          <a href="#/projects" data-route>Projects</a>
+          <a href="pages/live-coding.html">Live Coding</a>
+          <a href="#/piano" data-route>Piano</a>
+        </nav>
+      </aside>
+      <main id="app"></main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

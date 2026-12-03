@@ -1,55 +1,64 @@
-<!DOCTYPE html>
-<!-- python3 -m http.server -->
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="img-src 'self' https://github.com https://raw.githubusercontent.com;"
-    />
-    <title>CODEBASE</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="/pages/math-lib.js"></script>
-  </head>
-  <body>
-    <canvas id="fullscreen-matrix-canvas"></canvas>
-    <header>
-      <div class="logo">.codebase</div>
-      <div class="sub-header">
-        Adventures with code, copyright paul adams...
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>majiccode / codebase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#welcome-heading">Skip to content</a>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">CODEBASE / Paul Adams</p>
+        <h1>CODE<span>BASE</span></h1>
       </div>
-      <button class="menu-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="spec"><a class="donate" href="https://paypal.me/pdgadams" target="_blank" rel="noopener">Donate</a></div>
     </header>
-    <div class="container">
-      <aside class="left-panel">
-        <nav class="side-nav">
-          <a href="#/" data-route>Home</a>
-          <a href="#/about" data-route>About</a>
-          <a href="#/contact" data-route>Contact</a>
-          <a href="#/projects" data-route>Projects</a>
-          <a href="pages/live-coding.html">Live Coding</a>
-          <a href="#/piano" data-route>Piano</a>
-        </nav>
-      </aside>
-      <main id="app"></main>
-    </div>
 
-    <script src="app.js"></script>
-    <script src="ui.js"></script>
-  </body>
+    <section class="panel" aria-labelledby="welcome-heading">
+      <div class="section-label"><h2 id="welcome-heading">01 / Welcome</h2><span>majiccode.github.io</span></div>
+      <div class="card">
+        <h3>Welcome</h3>
+        <p>Hey, I'm Paul. This is my little corner of the internet — a digital playground where I share things I find interesting.</p>
+        <p>Over time, I hope to fill this space with projects, experiments, and thoughts. Thanks for stopping by!</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="projects-heading">
+      <div class="section-label"><h2 id="projects-heading">02 / Projects</h2><span>GitHub</span></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Chiptune</h3>
+          <p>Four channels, one Python file.</p>
+          <a class="go" href="chiptune/index.html">Play</a>
+        </div>
+        <div class="card">
+          <h3>pry</h3>
+          <p>A little utility project.</p>
+          <a class="go" href="https://github.com/majiccode/pry" target="_blank" rel="noopener">View repo</a>
+        </div>
+        <div class="card">
+          <h3>indigoQ</h3>
+          <p>Local-first visual workbench for data.</p>
+          <a class="go" href="https://majiccode.github.io/indigoQ/" target="_blank" rel="noopener">Open indigoQ</a>
+        </div>
+        <div class="card">
+          <h3>majiccode on GitHub</h3>
+          <p>All published repositories.</p>
+          <a class="go" href="https://github.com/majiccode" target="_blank" rel="noopener">View profile</a>
+        </div>
+        <div class="card">
+          <h3>OldSkool Demoscene</h3>
+          <p>90s Assembly, C, and Pascal demos.</p>
+          <a class="go" href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">View repo</a>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>majiccode / CODEBASE</span><span>(c) Paul Adams</span></footer>
+  </main>
+</body>
 </html>
