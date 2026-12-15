@@ -1,0 +1,37 @@
+{
+  "_comment": "Add a post: drop a fragment at blog/blog-dd-mm-yy.html, then add an entry here. 'file' is relative to blog/. 'date' is YYYY-MM-DD for sorting. The fragment can contain any HTML, images, video, iframes and <script> tags.",
+  "posts": [
+    {
+      "file": "blog-15-12-26.html",
+      "title": "Rebuilding CODEBASE",
+      "date": "2026-12-15",
+      "summary": "The old site creaked. So I rebuilt it by hand: a terminal, a command palette, an ambient canvas and a blog that renders plain HTML fragments.",
+      "tags": ["meta", "web", "design"],
+      "read": "7 min read"
+    },
+    {
+      "file": "blog-02-11-26.html",
+      "title": "Four channels, one Python file",
+      "date": "2026-11-02",
+      "summary": "How Chiptune makes sound by hand: waveforms, ADSR, a one-pole filter and a browser port that writes straight into a Float32Array.",
+      "tags": ["audio", "python", "chiptune"],
+      "read": "8 min read"
+    },
+    {
+      "file": "blog-18-10-26.html",
+      "title": "Dusting off the demoscene",
+      "date": "2026-10-18",
+      "summary": "A backup CD from the 90s, a pile of MS-DOS source and the joy of self-modifying code, fake hicolour and DOSBox clock cycles.",
+      "tags": ["demoscene", "assembly", "retro"],
+      "read": "6 min read"
+    },
+    {
+      "file": "blog-28-09-26.html",
+      "title": "Local-first, on purpose",
+      "date": "2026-09-28",
+      "summary": "Why indigoQ keeps your graphs, files and models on your own machine, and what that means for a small creative tool.",
+      "tags": ["local-first", "indigoq", "tools"],
+      "read": "5 min read"
+    }
+  ]
+}

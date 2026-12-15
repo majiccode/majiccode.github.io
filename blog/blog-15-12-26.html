@@ -1,0 +1,178 @@
+<p class="lead">
+  The old CODEBASE worked. It just felt like a museum piece: a dark page, a few
+  links, and a router that had seen better days. So I tore it down and rebuilt it
+  by hand — same static hosting, no framework, no build step.
+</p>
+
+<p>
+  This is the third or fourth version of this site. Each one has been an excuse to
+  learn something. This time the goal was simple: make a personal site that feels
+  like a place a programmer would actually want to hang out, not a product landing
+  page with a gradient hero and a newsletter modal.
+</p>
+
+<h2>The old site was a museum piece</h2>
+
+<p>
+  The previous version had a full-screen matrix effect, a hash router and a set of
+  pages that were mostly experiments. It was fun, but the content was buried under
+  the effect. The mobile layout was an afterthought. The projects list was a handful
+  of cards that hadn't changed in years.
+</p>
+
+<blockquote>
+  <p>
+    A personal site should feel like a workbench, not a shop window. You should be
+    able to see the tools, the scraps and the things that are half-finished.
+  </p>
+</blockquote>
+
+<h2>Design rules</h2>
+
+<ul>
+  <li><strong>Monospace first.</strong> It is a coding site. The type should say so before you read a word.</li>
+  <li><strong>Two accents, used sparingly.</strong> Phosphor lime for the live things, warm amber for the old things.</li>
+  <li><strong>Sharp edges and visible structure.</strong> Borders, grids and labels instead of floating cards and soft shadows.</li>
+  <li><strong>Motion that means something.</strong> The background drifts, the caret blinks, the terminal answers. Nothing bounces for attention.</li>
+  <li><strong>No trackers, no cookie banner, no newsletter.</strong> The whole thing is a few static files.</li>
+</ul>
+
+<figure>
+  <img src="assets/projects/codebase.jpg" alt="The CODEBASE homepage: a large CODEBASE title, a terminal prompt and a profile card on a dark green background" width="1400" height="900">
+  <figcaption>The new homepage. Big type, a working terminal and a readme card. No hero image, no stock photography.</figcaption>
+</figure>
+
+<h2>A terminal, not a landing page</h2>
+
+<p>
+  The homepage has a small command line. It is not a fake animation: it is the same
+  command runner that powers the <kbd>⌘K</kbd> palette. Type <code>help</code> to see
+  what it knows, <code>ls</code> to look around, or <code>matrix</code> if you want to
+  wake the background up.
+</p>
+
+<pre><code class="language-js">const commands = {
+  help()  { return { lines: ["try: work, blog, chiptune, matrix"] }; },
+  work()  { return { after: () => nav("projects.html") }; },
+  blog()  { return { after: () => nav("blog.html") }; },
+  matrix(){ return { lines: ["wake up..."], tone: "ok" }; },
+};
+
+function runCommand(input) {
+  const [name, ...rest] = input.trim().split(/\s+/);
+  const cmd = commands[name.toLowerCase()];
+  return cmd ? cmd(rest.join(" ")) : { lines: ["command not found"], tone: "err" };
+}</code></pre>
+
+<p>
+  The palette is the same idea with a nicer face. Press <kbd>⌘K</kbd> (or
+  <kbd>Ctrl</kbd> + <kbd>K</kbd>) anywhere on the site, start typing, and hit enter.
+  It is a small quality-of-life thing that makes the site feel like an application.
+</p>
+
+<h2>A blog from plain HTML</h2>
+
+<p>
+  I wanted writing to be as low-friction as possible. No CMS, no Markdown build,
+  no front-matter parser. A post is a plain HTML fragment in <code>blog/</code>,
+  named <code>blog-dd-mm-yy.html</code>. A tiny loader fetches it, injects it into
+  the post shell, and adds the furniture: table of contents, code copy buttons,
+  image lightbox, reading progress and previous/next links.
+</p>
+
+<pre><code class="language-html">&lt;!-- blog/blog-15-12-26.html --&gt;
+&lt;p class="lead"&gt;A post about something.&lt;/p&gt;
+
+&lt;h2&gt;A section&lt;/h2&gt;
+&lt;p&gt;Normal markup, images, video, even a script.&lt;/p&gt;
+
+&lt;figure&gt;
+  &lt;img src="assets/projects/chiptune.jpg" alt="..."&gt;
+  &lt;figcaption&gt;A caption.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<p>
+  Adding a post is two steps: drop the fragment in <code>blog/</code>, then add one
+  entry to <code>blog/posts.json</code>. The index, the homepage list, the tags and
+  the previous/next navigation all read from that one file. If a fragment has an
+  <code>&lt;h1&gt;</code>, the loader uses it as the title and removes it from the
+  body, so you can write quickly and tidy up later.
+</p>
+
+<h2>A tiny canvas demo</h2>
+
+<p>
+  Because posts are injected as real HTML and their scripts are re-run, a post can
+  contain an interactive demo. This one is a small character rain canvas — about
+  thirty lines, no libraries. Press pause if it gets distracting.
+</p>
+
+<div class="demo-box">
+  <canvas id="rain-demo" width="640" height="220" aria-label="A small canvas demo of green characters falling like rain"></canvas>
+  <div class="demo-controls">
+    <button id="rain-toggle" type="button">pause</button>
+    <span>fragment script · canvas 2d</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById("rain-demo");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var step = 14;
+  var cols = Math.floor(canvas.width / step);
+  var drops = [];
+  for (var i = 0; i < cols; i++) drops.push(Math.random() * canvas.height);
+  var chars = "01{}[]()<>/=+-*&|;:".split("");
+  var running = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var btn = document.getElementById("rain-toggle");
+  if (!running && btn) btn.textContent = "play";
+
+  function frame() {
+    ctx.fillStyle = "rgba(3,6,4,0.16)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "12px monospace";
+    for (var i = 0; i < drops.length; i++) {
+      var ch = chars[(Math.random() * chars.length) | 0];
+      ctx.fillStyle = Math.random() > 0.92 ? "#b8ff5a" : "rgba(111,156,57,0.55)";
+      ctx.fillText(ch, i * step, drops[i]);
+      drops[i] = drops[i] > canvas.height + 20 ? 0 : drops[i] + 12;
+    }
+  }
+
+  function loop() {
+    if (!running) return;
+    frame();
+    requestAnimationFrame(loop);
+  }
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      running = !running;
+      btn.textContent = running ? "pause" : "play";
+      if (running) requestAnimationFrame(loop);
+    });
+  }
+
+  frame();
+  if (running) requestAnimationFrame(loop);
+})();
+</script>
+
+<h2>What's next</h2>
+
+<p>
+  The site is still a workbench. The blog needs an RSS feed, the projects page could
+  use a live GitHub fetch, and the terminal could always know a few more tricks.
+  But the foundation is honest: static files, a little JavaScript, and no dependency
+  that needs updating at 2am.
+</p>
+
+<div class="callout">
+  <p>
+    If you want to poke around, the source is on
+    <a href="https://github.com/majiccode/majiccode.github.io" target="_blank" rel="noopener">GitHub</a>.
+    If something is broken, the contact page is one keystroke away.
+  </p>
+</div>

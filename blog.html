@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060907">
+  <title>Writing — CODEBASE / Paul Adams</title>
+  <meta name="description" content="Notes from the workshop: code, graphics, audio, demoscene and local-first software by Paul Adams (majiccode).">
+  <link rel="canonical" href="https://majiccode.github.io/blog.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Writing — CODEBASE / Paul Adams">
+  <meta property="og:description" content="Notes from the workshop: code, graphics, audio, demoscene and local-first software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://majiccode.github.io/blog.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="CODEBASE home">
+        <span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span><span class="caret" aria-hidden="true"></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="projects.html">work</a>
+          <a href="blog.html">blog</a>
+          <a href="about.html">about</a>
+          <a href="contact.html">contact</a>
+          <a href="chiptune/index.html">chiptune</a>
+        </nav>
+        <a class="donate-link" href="https://paypal.me/pdgadams" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> donate</a>
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="cmd ⌘K — open command palette">
+          <span class="label">cmd</span><kbd>⌘K</kbd>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <section class="page-hero">
+      <p class="eyebrow">01 / writing</p>
+      <h1>Notes from <span class="accent">the workshop.</span></h1>
+      <p class="lede">
+        Long-form notes about code, graphics, audio and the strange corners of
+        computing. Written by hand, rendered as plain HTML, no tracking and no
+        newsletter pop-up.
+      </p>
+      <div class="hero-meta">
+        <span class="chip"><span class="dot"></span>plain HTML</span>
+        <span class="chip">no comments</span>
+        <span class="chip">no analytics</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="posts-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / archive</span>
+          <h2 class="section-title" id="posts-title">The log</h2>
+        </div>
+        <p class="section-note">Newest first. Filter by tag if you're looking for something specific.</p>
+      </div>
+
+      <div class="blog-filter" id="blog-filter" role="group" aria-label="Filter posts by tag"></div>
+
+      <ol class="post-list loading" id="post-list" aria-live="polite">
+        <li class="post-row"><a href="blog.html"><span class="post-date">--.--.--</span><span class="post-main"><span class="post-name">Loading the log...</span><span class="post-summary">Reading blog/posts.json.</span></span><span class="post-arrow" aria-hidden="true">↗</span></a></li>
+      </ol>
+
+      <noscript>
+        <div class="post-list" style="margin-top:24px">
+          <div class="post-row"><a href="blog-post.html?p=blog-15-12-26.html"><span class="post-date">15.12.26</span><span class="post-main"><span class="post-name">Rebuilding CODEBASE</span><span class="post-summary">The old site creaked. So I rebuilt it by hand.</span></span><span class="post-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="post-row"><a href="blog-post.html?p=blog-02-11-26.html"><span class="post-date">02.11.26</span><span class="post-main"><span class="post-name">Four channels, one Python file</span><span class="post-summary">How Chiptune makes sound by hand.</span></span><span class="post-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="post-row"><a href="blog-post.html?p=blog-18-10-26.html"><span class="post-date">18.10.26</span><span class="post-main"><span class="post-name">Dusting off the demoscene</span><span class="post-summary">A backup CD from the 90s and a pile of MS-DOS source.</span></span><span class="post-arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span></a>
+        <p>A personal workshop for code, pixels and sound. Built by Paul Adams (majiccode) since 1993.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Site</h3>
+        <a href="projects.html">Work</a>
+        <a href="blog.html">Writing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="chiptune/index.html">Chiptune</a>
+      </div>
+      <div class="footer-col">
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/majiccode" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/paul-adams" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:pauladamscoding@gmail.com">Email</a>
+        <a href="https://paypal.me/pdgadams" target="_blank" rel="noopener">Donate ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Paul Adams · CODEBASE</span>
+      <span class="ascii">[ built by hand · no trackers ]</span>
+    </div>
+  </footer>
+</body>
+</html>

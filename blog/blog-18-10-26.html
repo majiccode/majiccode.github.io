@@ -1,0 +1,130 @@
+<p class="lead">
+  A while ago I found an old backup CD in a box. On it was a pile of MS-DOS
+  source code I wrote in the 90s: BBS intros, cracktros, 2D effects, a software 3D
+  engine and a graphical disk copier. I put it on GitHub so it would stop living
+  only on a disc that might not read next time.
+</p>
+
+<p>
+  The repository is called <a href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">OldSkool</a>.
+  It is not clean. It is not idiomatic. It is a record of a self-taught teenager
+  learning how computers work by making them do silly things at 70 frames per second.
+</p>
+
+<figure>
+  <img src="assets/projects/oldskool-bbs.jpg" alt="A colourful MS-DOS BBS intro screen from the 90s" width="656" height="438">
+  <figcaption>A BBS advert intro. The kind of thing you would watch while a 14.4k modem negotiated.</figcaption>
+</figure>
+
+<h2>What was on the disc</h2>
+
+<ul>
+  <li><strong>BBS intros and cracktros</strong> — tiny animated advertisements written in assembly.</li>
+  <li><strong>2D effects</strong> — plasma, water, fire, bump mapping and cloth simulation.</li>
+  <li><strong>A software 3D engine</strong> — 3D Studio file reader, keyframer and a flat/sub-pixel filler.</li>
+  <li><strong>Fake hicolour</strong> — using VGA palette tricks to pretend the screen had more colours.</li>
+  <li><strong>A raytraced tunnel</strong> — a grid of interpolated points, long before a GPU made that easy.</li>
+  <li><strong>X-Copy</strong> — a graphical disk copier inspired by the Amiga tool, written for an A-Level project.</li>
+</ul>
+
+<h3>Fake hicolour and plasma</h3>
+
+<p>
+  Mode 13h gives you 320×200 with 256 colours. That is not a lot. Fake hicolour
+  changes the palette every scanline, so the eye blends neighbouring colours into
+  something richer. It is a hack, and it looks great.
+</p>
+
+<figure>
+  <img src="assets/projects/oldskool-plasma.jpg" alt="A plasma effect rendered with a fake hicolour palette" width="656" height="438">
+  <figcaption>Plasma with a cycling palette. The source is in assembly, Pascal and a compiled executable.</figcaption>
+</figure>
+
+<h3>The 3D engine</h3>
+
+<p>
+  The L3D engine reads 3D Studio files, keyframes objects and fills triangles with
+  a sub-pixel flat rasterizer. The multi-coloured triangles in the screenshot are
+  debug colours, not a design choice. It ran on a 386/486 and taught me more about
+  graphics than any textbook.
+</p>
+
+<figure>
+  <img src="assets/projects/oldskool-l3d.jpg" alt="A wireframe and flat-shaded 3D scene rendered by the L3D engine" width="656" height="438">
+  <figcaption>L3D: a software 3D engine with 3D Studio keyframing, running on MS-DOS.</figcaption>
+</figure>
+
+<h3>X-Copy</h3>
+
+<p>
+  A graphical disk copier with a mouse-driven interface, written as an A-Level
+  computer science project. It is exactly twenty years old in places, and the
+  source is a reminder that interfaces were once built from rectangles and hope.
+</p>
+
+<figure>
+  <img src="assets/projects/oldskool-xcopy.jpg" alt="The X-Copy graphical disk copier interface for MS-DOS" width="656" height="438">
+  <figcaption>X-Copy PC: a graphical disk copier for MS-DOS, inspired by the Amiga original.</figcaption>
+</figure>
+
+<h2>Self-modifying code and other sins</h2>
+
+<p>
+  A lot of the code relies on tricks that modern compilers and CPUs would rather
+  you did not use. Self-modifying code, hand-rolled <code>1/sqrt</code> lookup
+  tables, direct video memory writes, interrupts. It is not a style guide. It is a
+  toolkit for getting something onto the screen with the hardware you had.
+</p>
+
+<pre><code class="language-asm">; set 320x200x256 (mode 13h)
+mov ax, 0013h
+int 10h
+
+; point ES at video memory
+mov ax, 0A000h
+mov es, ax
+
+; draw one pixel at (160, 100)
+mov di, 100 * 320 + 160
+mov al, 15
+stosb</code></pre>
+
+<p>
+  The important lesson was not the specific instructions. It was the habit of
+  looking at the machine as something you are allowed to understand, rather than a
+  sealed box that runs a framework.
+</p>
+
+<h2>Running it today</h2>
+
+<p>
+  Most of the executables run in DOSBox. A few things to know before you dive in:
+</p>
+
+<ul>
+  <li>Use <kbd>Ctrl</kbd> + <kbd>F12</kbd> and <kbd>Ctrl</kbd> + <kbd>F11</kbd> to change the CPU cycles. Too slow and nothing moves; too fast and you miss it.</li>
+  <li>Some programs need <code>DOS4GW.EXE</code> in the same directory. Others use PMODE/W by Tran.</li>
+  <li>Some were written for a 386, some for a 486, some for a Pentium. The clock-cycle keys are your friend.</li>
+  <li>Not everything works. Some of it was half-finished in 1996 and remains half-finished today.</li>
+</ul>
+
+<h2>Why it still matters</h2>
+
+<p>
+  Constraints teach you more than unlimited resources. When you have 64 kilobytes,
+  a fixed palette and no GPU, every byte and every cycle is a decision. That mindset
+  is still useful when you are building a web app, a synth or a game today.
+</p>
+
+<p>
+  The other reason is simpler: it is fun to look back and see what you were like
+  before you knew what you were doing. The code is messy, but it is honest.
+</p>
+
+<div class="callout">
+  <p>
+    Everything is in
+    <a href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">majiccode/OldSkool</a> —
+    source, executables, screenshots and the original readmes. Bring DOSBox.
+  </p>
+</div>

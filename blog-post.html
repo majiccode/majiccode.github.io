@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060907">
+  <title>Writing — CODEBASE</title>
+  <meta name="description" content="A post from CODEBASE, the personal workshop of Paul Adams (majiccode).">
+  <link rel="canonical" href="https://majiccode.github.io/blog.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog-post.css">
+  <script src="site.js" defer></script>
+  <script src="blog-post.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!--
+    HOW TO ADD A POST
+    -------------------------------------------------------------------------
+    1. Create blog/blog-dd-mm-yy.html with just the content markup:
+       headings, paragraphs, <figure><img>, <video>, <iframe>, <pre><code>,
+       and even <script> tags. No <html>, <head> or <body> needed.
+    2. Add one entry to blog/posts.json (file, title, date, summary, tags, read).
+    3. Link to it as: blog-post.html?p=blog-dd-mm-yy.html
+    The shell below handles the title, date, table of contents, code copy
+    buttons, image lightbox, reading progress and previous/next navigation.
+  -->
+
+  <div class="post-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="CODEBASE home">
+        <span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span><span class="caret" aria-hidden="true"></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="projects.html">work</a>
+          <a href="blog.html">blog</a>
+          <a href="about.html">about</a>
+          <a href="contact.html">contact</a>
+          <a href="chiptune/index.html">chiptune</a>
+        </nav>
+        <a class="donate-link" href="https://paypal.me/pdgadams" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> donate</a>
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="cmd ⌘K — open command palette">
+          <span class="label">cmd</span><kbd>⌘K</kbd>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <article class="post">
+      <header class="post-header">
+        <a class="post-back" href="blog.html">← all writing</a>
+        <div class="post-meta">
+          <time id="post-date">loading</time>
+          <span aria-hidden="true">·</span>
+          <span id="post-read"></span>
+        </div>
+        <h1 id="post-title">Loading post…</h1>
+        <p class="post-summary" id="post-summary"></p>
+        <div class="post-tags" id="post-tags"></div>
+      </header>
+
+      <div class="post-layout">
+        <div class="prose" id="post-body">
+          <p class="post-loading">Fetching the post from <code>blog/</code>…</p>
+        </div>
+
+        <aside class="post-aside">
+          <div class="toc-card toc-main">
+            <h3>On this page</h3>
+            <nav class="toc" id="toc" aria-label="Table of contents"></nav>
+          </div>
+          <div class="toc-card">
+            <h3>Filed under</h3>
+            <div class="post-tags" id="post-tags-aside"></div>
+          </div>
+          <a class="btn" href="blog.html">← all writing</a>
+        </aside>
+      </div>
+
+      <nav class="post-pager" id="post-pager" aria-label="Post navigation"></nav>
+
+      <div class="post-author">
+        <div class="avatar" aria-hidden="true">PA</div>
+        <div class="who">
+          <strong>Paul Adams</strong>
+          <p>Software engineer, demoscene survivor, maker of small machines. Writes about code, graphics and sound at CODEBASE.</p>
+        </div>
+        <a class="btn" href="about.html">about</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span></a>
+        <p>A personal workshop for code, pixels and sound. Built by Paul Adams (majiccode) since 1993.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Site</h3>
+        <a href="projects.html">Work</a>
+        <a href="blog.html">Writing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="chiptune/index.html">Chiptune</a>
+      </div>
+      <div class="footer-col">
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/majiccode" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/paul-adams" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:pauladamscoding@gmail.com">Email</a>
+        <a href="https://paypal.me/pdgadams" target="_blank" rel="noopener">Donate ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Paul Adams · CODEBASE</span>
+      <span class="ascii">[ built by hand · no trackers ]</span>
+    </div>
+  </footer>
+</body>
+</html>

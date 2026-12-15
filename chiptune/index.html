@@ -4,17 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Chiptune / Sample Workstation</title>
+  <title>Chiptune — CODEBASE / Paul Adams</title>
+  <meta name="description" content="A four-channel chiptune tracker and synth that runs in your browser. Every waveform, envelope and filter calculated by hand. Open source, local-first, no black boxes.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="style.css">
   <script src="synth.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#tracker">Skip to tracker</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="CODEBASE home">
+        <span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span><span class="caret" aria-hidden="true"></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../projects.html">work</a>
+          <a href="../blog.html">blog</a>
+          <a href="../about.html">about</a>
+          <a href="../contact.html">contact</a>
+          <a href="../chiptune/index.html" aria-current="page">chiptune</a>
+        </nav>
+        <a class="donate-link" href="https://paypal.me/pdgadams" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> donate</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
   <main>
     <header class="masthead">
-      <div><p class="eyebrow">Four channels / Infinite little worlds</p><h1>CHIP<span>TUNE</span><small>Sample workstation</small></h1></div>
-      <div class="spec"><a class="home" href="../index.html" style="color:var(--muted); text-decoration:none; border:none; font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-right:10px;">&larr; Home</a><a class="donate" href="https://paypal.me/pdgadams" target="_blank" rel="noopener" style="margin-right:10px;">Donate</a><span class="lamp" aria-hidden="true"></span> 22,050 Hz <br>Mono / Rendered PCM</div>
+      <div>
+        <p class="eyebrow">Four channels / Infinite little worlds</p>
+        <h1>CHIP<span>TUNE</span><small>Sample workstation</small></h1>
+        <p class="chip-lede">A terminal tracker and a browser synth that calculate every sample by hand. Load an example, shape a sound, export a WAV.</p>
+        <div class="chip-actions">
+          <a class="btn" href="../projects.html">← all projects</a>
+          <a class="btn primary" href="https://github.com/majiccode/chiptune" target="_blank" rel="noopener">source</a>
+          <a class="btn ghost" href="https://paypal.me/pdgadams" target="_blank" rel="noopener">donate ↗</a>
+        </div>
+      </div>
+      <div class="spec"><span class="lamp" aria-hidden="true"></span> 22,050 Hz <br>Mono / Rendered PCM <br><span class="dim">local · no network</span></div>
     </header>
 
     <section class="project panel" aria-labelledby="project-heading">
@@ -88,5 +123,25 @@
     <footer><span>CHIPTUNE / A small machine for making sound</span><span>Local first. No network. Just samples.</span></footer>
     <noscript>This workstation requires JavaScript. Enable it to edit and render songs.</noscript>
   </main>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".nav-toggle");
+      var nav = document.querySelector(".site-nav");
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!nav.classList.contains("open")) return;
+        if (nav.contains(e.target) || toggle.contains(e.target)) return;
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    })();
+  </script>
 </body>
 </html>

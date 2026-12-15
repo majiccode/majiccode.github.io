@@ -1,0 +1,106 @@
+<p class="lead">
+  Chiptune is an experiment in making sound the long way round: calculate every
+  sample by hand, write it into an array, and hand the finished buffer to the
+  browser. No oscillator nodes, no hidden DSP graph, no black boxes.
+</p>
+
+<p>
+  The project started as a terminal tracker in a single Python file. The browser
+  version is a readable JavaScript port of the same sound engine. The point is not
+  to emulate a particular retro chip — it is to show the maths that makes a synth
+  feel like a synth.
+</p>
+
+<h2>Four channels, one file</h2>
+
+<p>
+  A song is a grid. Rows are sixteenth notes, columns are four channels: melody,
+  bass, chords and drums. Each cell can hold a note, an instrument number, or an
+  <code>OFF</code> event that releases the envelope. The playback order is a list of
+  patterns, and a pattern is just a table of cells.
+</p>
+
+<table>
+  <thead>
+    <tr><th>Channel</th><th>Job</th><th>Typical recipe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Melody</td><td>Pulse wave, short attack, medium release</td></tr>
+    <tr><td>2</td><td>Bass</td><td>Square wave, low octave, quick decay</td></tr>
+    <tr><td>3</td><td>Chords</td><td>Triangle or pulse, soft attack, long sustain</td></tr>
+    <tr><td>4</td><td>Drums</td><td>Noise, very short envelopes</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="assets/projects/chiptune.jpg" alt="The Chiptune tracker showing notes entered across a four-channel pattern" width="1400" height="900">
+  <figcaption>The browser workstation. Pattern grid on the left, sound recipe and ADSR curve on the right.</figcaption>
+</figure>
+
+<h2>The math is the instrument</h2>
+
+<p>
+  A waveform is a function of time. A square wave is either <code>+1</code> or
+  <code>-1</code>, depending on where the phase sits. A triangle is a line that goes
+  up and down. Noise is a seeded random number. The envelope is a multiplier that
+  changes over time.
+</p>
+
+<pre><code class="language-python">def square(phase):
+    return 1.0 if phase % 1.0 < 0.5 else -1.0
+
+def adsr(t, attack, decay, sustain, release, gate):
+    if t &lt; attack:
+        return t / attack
+    if t &lt; attack + decay:
+        k = (t - attack) / decay
+        return 1.0 + (sustain - 1.0) * k
+    if gate:
+        return sustain
+    return sustain * max(0.0, 1.0 - (t - attack - decay) / release)</code></pre>
+
+<p>
+  The envelope is not a magic "make it sound good" button. It is a shape. Attack is
+  how fast the sound rises. Decay is how quickly it falls to the sustain level.
+  Release is how long it takes to fade after the key is released. Once you can see
+  the curve, the controls stop being intimidating.
+</p>
+
+<h2>Why not use the Web Audio oscillators?</h2>
+
+<p>
+  Because then the browser does the interesting part. The Chiptune engine writes a
+  mono <code>Float32Array</code> at 22,050 samples per second: waveform, envelope,
+  one-pole filter and mix, all in plain arithmetic. Web Audio is only used as the
+  transport — it copies the finished buffer into an <code>AudioBuffer</code> and
+  plays it.
+</p>
+
+<ul>
+  <li>The code is the specification. You can read the whole signal path.</li>
+  <li>Rendering is deterministic, so the waveform preview and WAV export match.</li>
+  <li>Stop and cancel actually stop, because rendering yields to the page.</li>
+  <li>It runs offline, from a local clone, with no network at all.</li>
+</ul>
+
+<p>
+  The Python version and the browser version are not sample-identical — the Python
+  filter uses an FFT shortcut and the browser uses the direct recurrence — but they
+  speak the same JSON song format. You can compose in one and open it in the other.
+</p>
+
+<h2>Try it</h2>
+
+<p>
+  Open the <a href="chiptune/index.html">Chiptune workstation</a>, load an example,
+  and press play. Then change the waveform, drag the ADSR handles, and listen to what
+  happens. The fastest way to understand a synth is to break it on purpose.
+</p>
+
+<div class="callout">
+  <p>
+    Source, the Python tracker and the maths notes are in
+    <a href="https://github.com/majiccode/chiptune" target="_blank" rel="noopener">majiccode/chiptune</a>.
+    It is deliberately small enough to read in one sitting.
+  </p>
+</div>

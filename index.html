@@ -4,61 +4,310 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>majiccode / codebase</title>
+  <meta name="theme-color" content="#060907">
+  <title>CODEBASE — Paul Adams / majiccode</title>
+  <meta name="description" content="The personal workshop of Paul Adams (majiccode): code, pixels and sound. Projects, experiments, chiptune and writing, from DOS demoscene to local-first web apps.">
+  <link rel="canonical" href="https://majiccode.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="CODEBASE — Paul Adams / majiccode">
+  <meta property="og:description" content="A personal workshop for code, pixels and sound. Projects, experiments, chiptune and writing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://majiccode.github.io/">
+  <meta property="og:image" content="https://majiccode.github.io/assets/projects/indigoq-interactive.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#welcome-heading">Skip to content</a>
-  <main>
-    <header class="masthead">
-      <div>
-        <p class="eyebrow">CODEBASE / Paul Adams</p>
-        <h1>CODE<span>BASE</span></h1>
-      </div>
-      <div class="spec"><a class="donate" href="https://paypal.me/pdgadams" target="_blank" rel="noopener">Donate</a></div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="panel" aria-labelledby="welcome-heading">
-      <div class="section-label"><h2 id="welcome-heading">01 / Welcome</h2><span>majiccode.github.io</span></div>
-      <div class="card">
-        <h3>Welcome</h3>
-        <p>Hey, I'm Paul. This is my little corner of the internet — a digital playground where I share things I find interesting.</p>
-        <p>Over time, I hope to fill this space with projects, experiments, and thoughts. Thanks for stopping by!</p>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="CODEBASE home">
+        <span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span><span class="caret" aria-hidden="true"></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="projects.html">work</a>
+          <a href="blog.html">blog</a>
+          <a href="about.html">about</a>
+          <a href="contact.html">contact</a>
+          <a href="chiptune/index.html">chiptune</a>
+        </nav>
+        <a class="donate-link" href="https://paypal.me/pdgadams" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> donate</a>
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="cmd ⌘K — open command palette">
+          <span class="label">cmd</span><kbd>⌘K</kbd>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">Paul Adams · software engineer · est. 1993</p>
+          <h1 class="hero-title">
+            <span class="hero-kicker">majiccode /</span>
+            CODE<span class="accent">BASE</span>
+          </h1>
+          <p class="hero-lede">
+            A personal workshop for <strong>code, pixels and sound</strong>. I build tools,
+            demos and small machines — from 90s DOS demoscene intros to local-first web
+            apps and a chiptune synth that runs in your browser.
+          </p>
+
+          <div class="cli-wrap">
+            <form class="cli" id="cli-form" autocomplete="off">
+              <label class="sr-only" for="cli-input">Terminal command</label>
+              <span class="cli-prompt" aria-hidden="true">paul@codebase:~$</span>
+              <input id="cli-input" name="command" type="text" placeholder="type 'help' and hit enter" spellcheck="false" autocapitalize="off" aria-describedby="cli-output">
+            </form>
+            <pre class="cli-output" id="cli-output" aria-live="polite"></pre>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="projects.html">view work <span class="ico" aria-hidden="true">→</span></a>
+            <a class="btn" href="blog.html">read the blog</a>
+            <a class="btn ghost" href="contact.html">get in touch</a>
+          </div>
+        </div>
+
+        <aside class="spec-card" aria-label="Quick profile">
+          <div class="spec-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>~/readme.md</span>
+            <span>UTF-8</span>
+          </div>
+          <div class="spec-body">
+            <pre class="spec-art" aria-hidden="true">+------------------+
+|  CODEBASE   &gt;_   |
+|  paul@localhost  |
++------------------+</pre>
+            <dl class="spec-list">
+              <div><dt>name</dt><dd>Paul Adams</dd></div>
+              <div><dt>handle</dt><dd>@majiccode</dd></div>
+              <div><dt>since</dt><dd>1993</dd></div>
+              <div><dt>stack</dt><dd>C · C++ · JS · Python</dd></div>
+              <div><dt>focus</dt><dd>tools, graphics, audio</dd></div>
+            </dl>
+            <div class="spec-status"><span class="dot-live" aria-hidden="true"></span> building in public</div>
+            <div class="spec-clock"><span id="clock">--:--:--</span><span>local time</span></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="projects-heading">
-      <div class="section-label"><h2 id="projects-heading">02 / Projects</h2><span>GitHub</span></div>
-      <div class="grid">
-        <div class="card">
-          <h3>Chiptune</h3>
-          <p>Four channels, one Python file.</p>
-          <a class="go" href="chiptune/index.html">Play</a>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>C</span><span>C++</span><span>x86 ASM</span><span>z80</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>WebGL</span><span>DOS</span><span>demoscene</span><span>chiptune</span><span>local-first</span>
         </div>
-        <div class="card">
-          <h3>pry</h3>
-          <p>A little utility project.</p>
-          <a class="go" href="https://github.com/majiccode/pry" target="_blank" rel="noopener">View repo</a>
+        <div class="ticker-group">
+          <span>C</span><span>C++</span><span>x86 ASM</span><span>z80</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>WebGL</span><span>DOS</span><span>demoscene</span><span>chiptune</span><span>local-first</span>
         </div>
-        <div class="card">
-          <h3>indigoQ</h3>
-          <p>Local-first visual workbench for data.</p>
-          <a class="go" href="https://majiccode.github.io/indigoQ/" target="_blank" rel="noopener">Open indigoQ</a>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 / selected work</span>
+          <h2 class="section-title" id="work-title">Things I've built</h2>
         </div>
-        <div class="card">
-          <h3>majiccode on GitHub</h3>
-          <p>All published repositories.</p>
-          <a class="go" href="https://github.com/majiccode" target="_blank" rel="noopener">View profile</a>
-        </div>
-        <div class="card">
-          <h3>OldSkool Demoscene</h3>
-          <p>90s Assembly, C, and Pascal demos.</p>
-          <a class="go" href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">View repo</a>
-        </div>
+        <a class="section-link" href="projects.html">all projects</a>
+      </div>
+
+      <div class="work-grid">
+        <article class="project-card featured reveal">
+          <div class="project-shot">
+            <img src="assets/projects/indigoq-interactive.jpg" alt="indigoQ canvas with connected controls, a live simulation and a chart" width="1400" height="859" loading="eager">
+            <span class="shot-label">local-first</span>
+          </div>
+          <div class="project-body">
+            <div class="project-kicker">
+              <span class="lang" style="--lang:#3178c6"><i></i>TypeScript</span>
+              <span>featured</span>
+            </div>
+            <h3 class="project-title"><a href="https://majiccode.github.io/indigoQ/" target="_blank" rel="noopener">indigoQ</a></h3>
+            <p class="project-desc">
+              An infinite, pannable canvas for composing data pipelines. Draw workspaces,
+              connect them with animated dataflow wires, and keep everything on your own
+              machine. PDF comparison, charts, live equations, speech, local AI and more.
+            </p>
+            <div class="project-tags">
+              <span class="chip">canvas</span><span class="chip">local-first</span><span class="chip">ollama</span><span class="chip">visual programming</span>
+            </div>
+            <div class="project-foot">
+              <a class="project-link" href="https://majiccode.github.io/indigoQ/" target="_blank" rel="noopener">open app</a>
+              <a class="project-link quiet" href="https://github.com/majiccode/indigoQ" target="_blank" rel="noopener">source</a>
+              <span class="project-stars">★ <b>1</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-shot">
+            <img src="assets/projects/chiptune.jpg" alt="The Chiptune tracker: a four-channel pattern sequencer filled with notes" width="1400" height="900" loading="lazy">
+            <span class="shot-label">playable</span>
+          </div>
+          <div class="project-body">
+            <div class="project-kicker"><span class="lang" style="--lang:#3572a5"><i></i>Python + JS</span><span>audio</span></div>
+            <h3 class="project-title"><a href="chiptune/index.html">Chiptune</a></h3>
+            <p class="project-desc">Four channels, one Python file. A readable tracker and synth you can play, take apart and build on. No black boxes.</p>
+            <div class="project-tags"><span class="chip">synth</span><span class="chip">tracker</span><span class="chip">education</span></div>
+            <div class="project-foot">
+              <a class="project-link" href="chiptune/index.html">play</a>
+              <a class="project-link quiet" href="https://github.com/majiccode/chiptune" target="_blank" rel="noopener">source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-shot">
+            <img src="assets/projects/oldskool-plasma.jpg" alt="A DOS demoscene plasma effect from OldSkool" width="656" height="438" loading="lazy">
+            <span class="shot-label">1995 →</span>
+          </div>
+          <div class="project-body">
+            <div class="project-kicker"><span class="lang" style="--lang:#6e4c13"><i></i>Assembly + C</span><span>demoscene</span></div>
+            <h3 class="project-title"><a href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">OldSkool</a></h3>
+            <p class="project-desc">Cracktros, BBS intros, software 3D engines and 2D effects from the 90s. MS-DOS, Watcom C, TASM and a lot of self-modifying fun.</p>
+            <div class="project-tags"><span class="chip">ms-dos</span><span class="chip">vga</span><span class="chip">3d engine</span></div>
+            <div class="project-foot">
+              <a class="project-link" href="https://github.com/majiccode/OldSkool" target="_blank" rel="noopener">browse</a>
+              <span class="project-stars">★ <b>29</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-shot">
+            <img src="assets/projects/flock-herding.jpg" alt="Flock & Roll gameplay: a sheepdog and a flock of sheep in a green meadow" width="1400" height="787" loading="lazy">
+            <span class="shot-label">android</span>
+          </div>
+          <div class="project-body">
+            <div class="project-kicker"><span class="lang" style="--lang:#b8ff5a"><i></i>Game</span><span>in development</span></div>
+            <h3 class="project-title"><a href="flock/index.html">Flock &amp; Roll</a></h3>
+            <p class="project-desc">One dog. Lots of sheep. Draw a route, round up a mischievous flock and bring everyone home. A cheerful sheepdog game for Android.</p>
+            <div class="project-tags"><span class="chip">android</span><span class="chip">herding</span><span class="chip">sheep</span></div>
+            <div class="project-foot">
+              <a class="project-link" href="flock/index.html">visit page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-art art art-poker" aria-hidden="true">
+            <div class="felt">
+              <div class="cards">
+                <div class="pcard red">A<span>♥</span></div>
+                <div class="pcard">K<span>♠</span></div>
+              </div>
+              <div class="pot">pot 1,240</div>
+              <div class="equity">equity <b>62%</b></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-kicker"><span class="lang" style="--lang:#a8b9cc"><i></i>C11</span><span>offline</span></div>
+            <h3 class="project-title"><a href="https://github.com/majiccode/poker" target="_blank" rel="noopener">Poker</a></h3>
+            <p class="project-desc">A runnable offline Texas Hold'em study tool. Estimate equity, compare chip EVs and keep a history of the hands you review.</p>
+            <div class="project-tags"><span class="chip">c11</span><span class="chip">cli</span><span class="chip">simulation</span></div>
+            <div class="project-foot">
+              <a class="project-link" href="https://github.com/majiccode/poker" target="_blank" rel="noopener">source</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <footer><span>majiccode / CODEBASE</span><span>(c) Paul Adams</span></footer>
+    <section class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / writing</span>
+          <h2 class="section-title" id="writing-title">Notes from the workshop</h2>
+        </div>
+        <a class="section-link" href="blog.html">all posts</a>
+      </div>
+      <ol class="post-list" data-blog-latest="3">
+        <li class="post-row"><a href="blog.html"><span class="post-date">--.--.--</span><span class="post-main"><span class="post-name">Loading the log...</span><span class="post-summary">Fetching the latest posts.</span></span><span class="post-arrow" aria-hidden="true">↗</span></a></li>
+      </ol>
+      <noscript><p class="muted" style="margin-top:18px">The post list needs JavaScript. <a href="blog.html">Open the blog index</a>.</p></noscript>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 / about</span>
+          <h2 class="section-title" id="about-title">The person behind the prompt</h2>
+        </div>
+        <a class="section-link" href="about.html">full story</a>
+      </div>
+      <div class="about-teaser reveal">
+        <div>
+          <p class="big-line">Writing code since <em>1993</em>. Still chasing the same feeling.</p>
+          <p>
+            I started with x86 assembly and DOS demoscene intros, spent years on C/C++
+            graphics engines, and now build local-first tools in TypeScript and Python.
+            I like low-level tricks, readable software, and things that run on your own
+            machine.
+          </p>
+          <p><a class="btn" href="about.html">more about me <span class="ico" aria-hidden="true">→</span></a></p>
+        </div>
+        <dl class="fact-list">
+          <div><dt>aliases</dt><dd>majiccode / frenzy</dd></div>
+          <div><dt>first language</dt><dd>x86 assembly</dd></div>
+          <div><dt>current stack</dt><dd>TypeScript · Python · C</dd></div>
+          <div><dt>side quest</dt><dd>chiptune synth</dd></div>
+          <div><dt>status</dt><dd><span class="dot-live" aria-hidden="true"></span> building in public</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <div class="cta reveal">
+        <div>
+          <span class="section-index">04 / contact</span>
+          <h2 id="contact-title">Got a project, a bug, or a good chiptune?</h2>
+          <p>I'm always up for interesting problems and strange ideas.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn primary" href="mailto:pauladamscoding@gmail.com">email me</a>
+          <a class="btn" href="contact.html">contact page</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span></a>
+        <p>A personal workshop for code, pixels and sound. Built by Paul Adams (majiccode) since 1993.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Site</h3>
+        <a href="projects.html">Work</a>
+        <a href="blog.html">Writing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="chiptune/index.html">Chiptune</a>
+      </div>
+      <div class="footer-col">
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/majiccode" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/paul-adams" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:pauladamscoding@gmail.com">Email</a>
+        <a href="https://paypal.me/pdgadams" target="_blank" rel="noopener">Donate ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Paul Adams · CODEBASE</span>
+      <span class="ascii">[ built by hand · no trackers ]</span>
+    </div>
+  </footer>
 </body>
 </html>

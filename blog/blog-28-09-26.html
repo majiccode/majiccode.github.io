@@ -1,0 +1,87 @@
+<p class="lead">
+  indigoQ is a canvas for building data workflows. You draw a workspace, connect it
+  to another workspace with a wire, and run it. The whole graph lives on your
+  machine, in a plain JSON file, and the heavy lifting can happen locally too.
+</p>
+
+<p>
+  "Local-first" gets used as a marketing word. For a small creative tool it is a
+  design constraint with real consequences: where the data lives, what happens when
+  the network disappears, and who can read your work.
+</p>
+
+<h2>A canvas, not a dashboard</h2>
+
+<p>
+  Most data tools give you a fixed layout: a sidebar, a chart area and a settings
+  panel. indigoQ gives you an infinite pannable canvas. A workspace is a box with
+  an input, a process and an output. Wires carry values between boxes. You can
+  zoom out and see the whole experiment, or open one workspace fullscreen and focus.
+</p>
+
+<figure>
+  <img src="assets/projects/indigoq-chart.jpg" alt="indigoQ Chart Studio with a two-series weekly sales chart and controls" width="1400" height="1313">
+  <figcaption>Chart Studio: tables become interactive charts, with brushing and PNG/SVG export.</figcaption>
+</figure>
+
+<h2>Local-first means a few specific things</h2>
+
+<ul>
+  <li><strong>Your graph is a file.</strong> The canvas persists locally and to a small FastAPI service you run yourself.</li>
+  <li><strong>Your files stay put.</strong> PDF comparison, chart data and text-to-speech run against files you choose.</li>
+  <li><strong>AI is optional and local.</strong> Ollama is the default path; API endpoints are opt-in.</li>
+  <li><strong>No account.</strong> No cloud workspace, no sync subscription, no "upgrade to export".</li>
+</ul>
+
+<figure>
+  <img src="assets/projects/indigoq-oscillator.jpg" alt="The indigoQ Oscillator Lab showing an equation editor and a live plot" width="1400" height="1313">
+  <figcaption>Oscillator Lab: connect an equation editor to a live plot and adjust the parameters.</figcaption>
+</figure>
+
+<h2>Watch it move</h2>
+
+<p>
+  The short introduction walks through the canvas, a PDF read-aloud workflow and the
+  signal tools. It is the fastest way to see how the pieces fit together.
+</p>
+
+<div class="video-wrap">
+  <iframe src="https://www.youtube-nocookie.com/embed/347NDTBdziw" title="indigoQ introduction: an infinite canvas for data workflows" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+<h2>The stack</h2>
+
+<p>
+  The frontend is Next.js 16 and React 19 with a canvas 2D renderer. The backend is
+  FastAPI with Pydantic and an atomic JSON store. The repo uses moon as a task runner,
+  uv for Python and pnpm for Node. It sounds like a lot of machinery, but each piece
+  is there to keep the local-first promise intact.
+</p>
+
+<pre><code class="language-bash"># frontend
+pnpm install
+pnpm dev
+
+# backend
+uv sync
+uv run uvicorn app.main:app --reload
+
+# or use the task runner
+moon run frontend:dev</code></pre>
+
+<h2>Try it</h2>
+
+<p>
+  Open the <a href="https://majiccode.github.io/indigoQ/" target="_blank" rel="noopener">indigoQ site</a>
+  and try one of the starter workflows: Chart Studio, PDF Read-aloud or Notes to
+  Structured Data. If you have Ollama running, point a workspace at a local model and
+  keep everything on your machine.
+</p>
+
+<div class="callout">
+  <p>
+    Source and release notes:
+    <a href="https://github.com/majiccode/indigoQ" target="_blank" rel="noopener">majiccode/indigoQ</a>.
+    The project is actively evolving, so expect the odd rough edge.
+  </p>
+</div>
