@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060907">
+  <title>The Paper Stage — CODEBASE / Paul Adams</title>
+  <meta name="description" content="A WebGL puppet theatre by Paul Adams: a Star Wars paper cast, articulated puppets, coloured lights, moving shadows, hanging dialogue and an original synthesized score.">
+  <link rel="canonical" href="https://majiccode.github.io/paper-stage.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The Paper Stage — A little theatre. A whole galaxy.">
+  <meta property="og:description" content="Watch a Star Wars-inspired paper-puppet show, or take the director's seat and explore the theatre.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://majiccode.github.io/paper-stage.html">
+  <meta property="og:image" content="https://majiccode.github.io/assets/projects/the-paper-stage.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <style>
+    .stage-shot { margin: 32px 0; }
+    .stage-shot img { display: block; width: 100%; height: auto; border: 1px solid #4b4440; border-radius: 14px; }
+    .stage-shot figcaption { margin-top: 12px; color: #a6b4ac; font-size: .9rem; }
+    .stage-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+    .stage-detail { border: 1px solid #293c30; border-radius: 12px; padding: 24px; }
+    .stage-detail h3 { margin-top: 0; }
+    .stage-note { max-width: 72ch; line-height: 1.7; color: #b8c5bd; }
+    @media (max-width: 800px) { .stage-details { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="CODEBASE home"><span class="mark" aria-hidden="true">[</span>CODEBASE<span class="mark" aria-hidden="true">]</span><span class="caret" aria-hidden="true"></span></a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="projects.html">work</a><a href="blog.html">blog</a><a href="about.html">about</a><a href="contact.html">contact</a><a href="chiptune/index.html">chiptune</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="main">
+    <section class="page-hero">
+      <p class="eyebrow">WebGL · puppetry · code, pixels and sound</p>
+      <h1>A little theatre.<br><span class="accent">A whole galaxy.</span></h1>
+      <p class="lede">The Paper Stage brings cardboard characters to life: visible strings, articulated limbs, velvet curtains and a Star Wars cast performing a small adventure on a very real-looking stage.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://majiccode.github.io/the-paper-stage/?show=starwars">watch the Star Wars show <span class="ico" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://majiccode.github.io/the-paper-stage/">take the director's seat</a>
+        <a class="btn ghost" href="https://github.com/majiccode/the-paper-stage" target="_blank" rel="noopener">view source</a>
+      </div>
+    </section>
+    <figure class="stage-shot">
+      <img src="assets/projects/the-paper-stage.jpeg" alt="Han Solo, Chewbacca, Luke, Darth Vader and Princess Leia as articulated paper puppets with blasters, lightsabers and Death Star plans on an Imperial stage" width="3200" height="1534">
+      <figcaption>The Star Wars paper cast: Han Solo, Chewbacca, Luke, Darth Vader and Princess Leia.</figcaption>
+    </figure>
+    <section class="section" aria-labelledby="inside-title">
+      <div class="section-head"><div><span class="section-index">01 / behind the curtain</span><h2 class="section-title" id="inside-title">Hand-made theatre. Scripted performances.</h2></div></div>
+      <div class="stage-details">
+        <article class="stage-detail"><h3>Paper actors</h3><p>Procedural character artwork, jointed limbs and Verlet physics give each puppet its own movement. Lightsabers, blasters and plans travel with the cast.</p></article>
+        <article class="stage-detail"><h3>Light and atmosphere</h3><p>Blackouts, coloured actor-following spotlights, multiple lights and projected shadows set the scene. Saber contact produces light flashes and sound effects.</p></article>
+        <article class="stage-detail"><h3>A show in JSON</h3><p>Timed actions, scene changes, hanging dialogue cards, music and effects are choreographed in plain JSON. Curtains close before the next scenery set arrives.</p></article>
+      </div>
+      <p class="stage-note">The featured show opens in darkness with Vader alone, reveals him under a spotlight, brings in the Rebels and builds to a lightsaber duel. It ends with an Endor curtain call. The music is an original synthesized space-adventure score.</p>
+      <p class="stage-note">Watch mode fills your browser with the stage and runs to the end without controls. If your browser blocks audio autoplay, click the stage or press a key to enable sound. In director mode, choose a show, move puppets, change scenery and explore the cameras.</p>
+      <div class="hero-actions"><a class="btn primary" href="https://majiccode.github.io/the-paper-stage/?show=starwars">let the curtain rise</a><a class="btn ghost" href="projects.html">back to all projects</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="page"><p>&copy; <span data-year>2026</span> Paul Adams / majiccode · The Paper Stage</p></div></footer>
+</body>
+</html>
